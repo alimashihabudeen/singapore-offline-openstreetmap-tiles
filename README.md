@@ -33,6 +33,10 @@ cd /Users/alimashihabudeen/sg-osm-tiles
 
 ## Source Data
 
+Large `.mbtiles` and `.osm.pbf` source data files are not committed to this
+repository. See [DATA_FILES.md](DATA_FILES.md) for the required MBTiles files
+and how to download them on another machine.
+
 ### World Low Zoom
 
 The world low zoom source used during this build was a local Natural Earth
