@@ -1,0 +1,28 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data",
+      "fonts": "/data/fonts",
+      "styles": "/data/styles",
+      "mbtiles": "/data"
+    }
+  },
+  "data": {
+    "merged": {
+      "mbtiles": "singapore_tiles_sg_tableau_world_z0_z6.mbtiles"
+    }
+  },
+  "styles": {
+    "merged-tableau-raster": {
+      "style": "merged-tableau-raster/style.json",
+      "tilejson": {
+        "bounds": [
+          -180,
+          -85.0511,
+          180,
+          85.0511
+        ]
+      }
+    }
+  }
+}

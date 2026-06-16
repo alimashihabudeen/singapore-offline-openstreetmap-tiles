@@ -1,0 +1,23 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Generated map outputs
+outputs/*.zip
+outputs/**/*.zip
+*.mbtiles
+*.osm.pbf
+*.zip
+
+# Rendered tile folders and generated image artifacts
+tableau_tiles/
+tiles/
+*.png
+!runtime-config/**/*.png
+
+# Local/runtime folders
+.venv/
+venv/
+tmp/
+logs/

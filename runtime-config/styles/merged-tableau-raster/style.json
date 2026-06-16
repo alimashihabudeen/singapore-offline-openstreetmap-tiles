@@ -1,0 +1,25 @@
+{
+  "version": 8,
+  "name": "Merged Tableau Raster",
+  "sources": {
+    "merged": {
+      "type": "raster",
+      "tiles": [
+        "http://localhost:8080/data/merged/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "minzoom": 0,
+      "maxzoom": 16
+    }
+  },
+  "layers": [
+    {
+      "id": "merged-raster",
+      "type": "raster",
+      "source": "merged",
+      "paint": {
+        "raster-opacity": 1
+      }
+    }
+  ]
+}

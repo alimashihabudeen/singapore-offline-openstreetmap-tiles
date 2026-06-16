@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merged Tableau Tiles Preview</title>
+  <link rel="stylesheet" href="http://localhost:8080/leaflet.css">
+  <style>
+    html, body, #map {
+      height: 100%;
+      margin: 0;
+    }
+    .toolbar {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 1000;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      font: 13px/1.35 Arial, sans-serif;
+      color: #333;
+    }
+    .toolbar button {
+      margin: 0 0 6px;
+      padding: 5px 8px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      font: inherit;
+    }
+    .toolbar button + button {
+      margin-left: 4px;
+    }
+    .status {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="toolbar">
+    <button id="detail">Detail</button>
+    <button id="overview">Overview</button>
+    <div class="status" id="status"></div>
+  </div>
+  <script src="http://localhost:8080/leaflet.js"></script>
+  <script>
+    const DETAIL_CENTER = [1.3594305392513815, 103.73565673828125];
+    const OVERVIEW_CENTER = [1.3521, 103.8198];
+
+    const map = L.map("map", {
+      center: DETAIL_CENTER,
+      zoom: 16,
+      minZoom: 0,
+      maxZoom: 16,
+      zoomControl: true,
+      worldCopyJump: false
+    });
+
+    L.tileLayer("./{z}/{x}/{y}.png", {
+      minZoom: 0,
+      maxZoom: 16,
+      tileSize: 256,
+      noWrap: true,
+      bounds: [[-85.0511, -180], [85.0511, 180]],
+      attribution: "Merged Tableau raster tiles"
+    }).addTo(map);
+
+    const status = document.getElementById("status");
+    function updateStatus() {
+      const center = map.getCenter();
+      status.textContent = `zoom ${map.getZoom()} | lat ${center.lat.toFixed(4)}, lon ${center.lng.toFixed(4)}`;
+    }
+    document.getElementById("detail").addEventListener("click", () => {
+      map.setView(DETAIL_CENTER, 16);
+    });
+    document.getElementById("overview").addEventListener("click", () => {
+      map.setView(OVERVIEW_CENTER, 5);
+    });
+    map.on("zoomend moveend", updateStatus);
+    updateStatus();
+  </script>
+</body>
+</html>

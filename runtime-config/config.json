@@ -1,0 +1,29 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data",
+      "fonts": "/data/fonts",
+      "styles": "/data/styles",
+      "mbtiles": "/data"
+    }
+  },
+  "data": {
+    "v3": {
+      "mbtiles": "sg_enhanced_z16.mbtiles"
+    }
+  },
+  "styles": {
+    "sg-tableau": {
+      "style": "sg-tableau/style.json",
+      "tilejson": {
+        "bounds": [103.55, 1.15, 104.15, 1.55]
+      }
+    },
+    "osm-bright": {
+      "style": "osm-bright/style.json",
+      "tilejson": {
+        "bounds": [103.55, 1.15, 104.15, 1.55]
+      }
+    }
+  }
+}

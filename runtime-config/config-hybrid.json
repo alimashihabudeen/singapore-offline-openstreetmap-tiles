@@ -1,0 +1,52 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data",
+      "fonts": "/data/fonts",
+      "styles": "/data/styles",
+      "mbtiles": "/data"
+    }
+  },
+  "data": {
+    "v3": {
+      "mbtiles": "sg_enhanced_z16.mbtiles"
+    },
+    "worldlow": {
+      "mbtiles": "singapore_tiles_sg_tableau_world_z0_z6.mbtiles"
+    }
+  },
+  "styles": {
+    "sg-tableau-world-lowzoom": {
+      "style": "sg-tableau-world-lowzoom/style.json",
+      "tilejson": {
+        "bounds": [
+          -180,
+          -85.0511,
+          180,
+          85.0511
+        ],
+        "center": [
+          103.8198,
+          1.3521,
+          5.2
+        ]
+      }
+    },
+    "sg-tableau": {
+      "style": "sg-tableau/style.json",
+      "tilejson": {
+        "bounds": [
+          103.55,
+          1.15,
+          104.15,
+          1.55
+        ],
+        "center": [
+          103.8198,
+          1.3521,
+          10
+        ]
+      }
+    }
+  }
+}

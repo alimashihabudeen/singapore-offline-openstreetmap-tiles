@@ -1,0 +1,219 @@
+{
+  "mrt": {
+    "width": 32,
+    "height": 32,
+    "x": 0,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "airport": {
+    "width": 32,
+    "height": 32,
+    "x": 36,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "hospital": {
+    "width": 32,
+    "height": 32,
+    "x": 72,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "park": {
+    "width": 32,
+    "height": 32,
+    "x": 108,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "school": {
+    "width": 32,
+    "height": 32,
+    "x": 144,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "college": {
+    "width": 32,
+    "height": 32,
+    "x": 180,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "restaurant": {
+    "width": 32,
+    "height": 32,
+    "x": 216,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "bus": {
+    "width": 32,
+    "height": 32,
+    "x": 252,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "shop": {
+    "width": 32,
+    "height": 32,
+    "x": 288,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "landmark": {
+    "width": 32,
+    "height": 32,
+    "x": 324,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "museum": {
+    "width": 32,
+    "height": 32,
+    "x": 360,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "hotel": {
+    "width": 32,
+    "height": 32,
+    "x": 396,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "worship": {
+    "width": 32,
+    "height": 32,
+    "x": 432,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "civic": {
+    "width": 32,
+    "height": 32,
+    "x": 468,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "parking": {
+    "width": 32,
+    "height": 32,
+    "x": 504,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "ferry": {
+    "width": 32,
+    "height": 32,
+    "x": 540,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "golf": {
+    "width": 32,
+    "height": 32,
+    "x": 576,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "fuel": {
+    "width": 32,
+    "height": 32,
+    "x": 612,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "pharmacy": {
+    "width": 32,
+    "height": 32,
+    "x": 648,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "bank": {
+    "width": 32,
+    "height": 32,
+    "x": 684,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "toilet": {
+    "width": 32,
+    "height": 32,
+    "x": 720,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "police": {
+    "width": 32,
+    "height": 32,
+    "x": 756,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "fire": {
+    "width": 32,
+    "height": 32,
+    "x": 792,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "post": {
+    "width": 32,
+    "height": 32,
+    "x": 828,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "library": {
+    "width": 32,
+    "height": 32,
+    "x": 864,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "cinema": {
+    "width": 32,
+    "height": 32,
+    "x": 900,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "sports": {
+    "width": 32,
+    "height": 32,
+    "x": 936,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "playground": {
+    "width": 32,
+    "height": 32,
+    "x": 972,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "info": {
+    "width": 32,
+    "height": 32,
+    "x": 1008,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "taxi": {
+    "width": 32,
+    "height": 32,
+    "x": 1044,
+    "y": 0,
+    "pixelRatio": 1
+  },
+  "bicycle": {
+    "width": 32,
+    "height": 32,
+    "x": 1080,
+    "y": 0,
+    "pixelRatio": 1
+  }
+}
