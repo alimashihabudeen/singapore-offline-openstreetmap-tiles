@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import shutil
+import os
 import zipfile
 from pathlib import Path
 
 
-BASE = Path("/Users/alimashihabudeen/sg-osm-tiles")
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
 SG_SOURCE = BASE / "tableau_tiles" / "normal_enhanced"
 WORLD_ZIP = BASE / "tableau-low-zoom-world-tiles" / "world_low_zoom_tiles_z0_z6_xyz.zip"
 MERGED_DIR = BASE / "tableau_tiles" / "normal_enhanced_world_z0_z6"

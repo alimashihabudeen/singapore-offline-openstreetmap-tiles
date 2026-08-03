@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 
-STYLE_PATH = Path("/Users/alimashihabudeen/sg-osm-tiles/styles/sg-tableau/style.json")
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
+STYLE_PATH = BASE / "styles" / "sg-tableau" / "style.json"
 
 
 def expr_size(*stops):

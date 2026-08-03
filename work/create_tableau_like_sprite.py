@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 
-BASE_DIR = Path("/Users/alimashihabudeen/sg-osm-tiles/styles/sg-tableau")
-HYBRID_DIR = Path("/Users/alimashihabudeen/sg-osm-tiles/styles/sg-tableau-world-lowzoom")
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
+BASE_DIR = BASE / "styles" / "sg-tableau"
+HYBRID_DIR = BASE / "styles" / "sg-tableau-world-lowzoom"
 
 COLORS = {
     "airport": "#4d5fa8",

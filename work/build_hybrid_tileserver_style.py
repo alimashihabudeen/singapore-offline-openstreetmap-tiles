@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 
 
-BASE = Path("/Users/alimashihabudeen/sg-osm-tiles")
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
 ORIGINAL_STYLE = BASE / "styles" / "sg-tableau" / "style.json"
 HYBRID_STYLE_DIR = BASE / "styles" / "sg-tableau-world-lowzoom"
 HYBRID_STYLE = HYBRID_STYLE_DIR / "style.json"

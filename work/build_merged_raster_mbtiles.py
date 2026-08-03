@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sqlite3
 from pathlib import Path
 
 
-BASE = Path("/Users/alimashihabudeen/sg-osm-tiles")
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
 TILE_ROOT = BASE / "tableau_tiles" / "normal_enhanced_world_z0_z6"
 MBTILES = BASE / "singapore_tiles_sg_tableau_world_z0_z6.mbtiles"
 STYLE_DIR = BASE / "styles" / "merged-tableau-raster"

@@ -20,9 +20,15 @@ PBF files, rendered PNG tiles, and zip outputs stay outside Git.
 Recommended local layout:
 
 ```text
-/Users/<user>/Documents/Codex/
+<workspace-directory>/
   singapore-offline-openstreetmap-tiles/   # Git repository
   sg-osm-tiles/                            # Runtime data folder, not committed
+```
+
+Set this environment variable before running scripts:
+
+```bash
+export SG_OSM_TILES_DIR="${SG_OSM_TILES_DIR:-$HOME/sg-osm-tiles}"
 ```
 
 Important repository paths:
@@ -39,7 +45,7 @@ DATA_FILES.md
 Important runtime paths:
 
 ```text
-/Users/<user>/Documents/Codex/sg-osm-tiles/
+$SG_OSM_TILES_DIR/
   config-hybrid.json
   sg_enhanced_z16.mbtiles
   singapore_tiles_sg_tableau_world_z0_z6.mbtiles
@@ -66,33 +72,34 @@ docker ps
 ## 4. Clone The Repository
 
 ```bash
-cd /Users/<user>/Documents/Codex
-git clone https://github.com/alimashihabudeen/singapore-offline-openstreetmap-tiles.git
-cd singapore-offline-openstreet
+cd <workspace-directory>
+git clone <repo-url>
+cd singapore-offline-openstreetmap-tiles
+```
 
 ## 5. Prepare Runtime Folder
 
 Create the runtime folder:
 
 ```bash
-mkdir -p /Users/<user>/Documents/Codex/sg-osm-tiles
+mkdir -p "$SG_OSM_TILES_DIR"
 ```
 
 Copy runtime config and styles from the repository:
 
 ```bash
-cd /Users/<user>/Documents/Codex/singapore-offline-openstreetmap-tiles
+cd <repo-directory>
 
 cp runtime-config/config-hybrid.json \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/config-hybrid.json
+  "$SG_OSM_TILES_DIR/config-hybrid.json"
 
-mkdir -p /Users/<user>/Documents/Codex/sg-osm-tiles/styles
+mkdir -p "$SG_OSM_TILES_DIR/styles"
 
 cp -R runtime-config/styles/sg-tableau \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/styles/
+  "$SG_OSM_TILES_DIR/styles/"
 
 cp -R runtime-config/styles/sg-tableau-world-lowzoom \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/styles/
+  "$SG_OSM_TILES_DIR/styles/"
 ```
 
 ## 6. Add Required MBTiles
@@ -107,7 +114,8 @@ singapore_tiles_sg_tableau_world_z0_z6.mbtiles
 Preferred download method:
 
 ```bash
-cd /Users/<user>/Documents/Codex/singapore-offline-openstreetmap-tiles
+cd <repo-directory>
+export MAP_DATA_REPO=<owner>/<repo>
 ./scripts/download-data.sh
 ```
 
@@ -115,16 +123,16 @@ Manual method:
 
 ```bash
 cp ~/Downloads/sg_enhanced_z16.mbtiles \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/
+  "$SG_OSM_TILES_DIR/"
 
 cp ~/Downloads/singapore_tiles_sg_tableau_world_z0_z6.mbtiles \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/
+  "$SG_OSM_TILES_DIR/"
 ```
 
 Validate:
 
 ```bash
-ls -lh /Users/<user>/Documents/Codex/sg-osm-tiles/*.mbtiles
+ls -lh "$SG_OSM_TILES_DIR"/*.mbtiles
 ```
 
 See `DATA_FILES.md` for release asset details.
@@ -140,7 +148,7 @@ docker rm -f tileserver-gl
 Start TileServer:
 
 ```bash
-cd /Users/<user>/Documents/Codex/sg-osm-tiles
+cd "$SG_OSM_TILES_DIR"
 
 docker run --rm -it \
   --name tileserver-gl \
@@ -192,10 +200,10 @@ Copy updated styles to the runtime folder:
 
 ```bash
 cp runtime-config/styles/sg-tableau-world-lowzoom/style.json \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/styles/sg-tableau-world-lowzoom/style.json
+  "$SG_OSM_TILES_DIR/styles/sg-tableau-world-lowzoom/style.json"
 
 cp runtime-config/styles/sg-tableau/style.json \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/styles/sg-tableau/style.json
+  "$SG_OSM_TILES_DIR/styles/sg-tableau/style.json"
 ```
 
 Restart TileServer and refresh the browser:
@@ -247,7 +255,7 @@ Labels:
 Start TileServer first, then run:
 
 ```bash
-cd /Users/<user>/Documents/Codex/singapore-offline-openstreetmap-tiles
+cd <repo-directory>
 python3 work/export_final_tableau_png_tiles.py
 ```
 
@@ -257,7 +265,7 @@ same command again. Existing PNG tiles are skipped.
 Optional environment variables:
 
 ```bash
-export SG_OSM_TILES_DIR=/Users/<user>/Documents/Codex/sg-osm-tiles
+export SG_OSM_TILES_DIR=/path/to/sg-osm-tiles
 export TABLEAU_TILE_EXPORT_WORKERS=4
 export TABLEAU_TILE_EXPORT_RESUME=1
 ```
@@ -277,8 +285,8 @@ normal/{z}/{x}/{y}.png
 Typical output paths:
 
 ```text
-/Users/<user>/Documents/Codex/sg-osm-tiles/tableau_tiles/normal_tableau_final_buffered
-/Users/<user>/Documents/Codex/sg-osm-tiles/singapore_tiles_sg_tableau_final_buffered.zip
+$SG_OSM_TILES_DIR/tableau_tiles/normal_tableau_final_buffered
+$SG_OSM_TILES_DIR/singapore_tiles_sg_tableau_final_buffered.zip
 ```
 
 ## 11. Validation Checklist
@@ -298,21 +306,21 @@ http://localhost:8080/styles/sg-tableau-world-lowzoom/
 Check rendered tile count:
 
 ```bash
-find /Users/<user>/Documents/Codex/sg-osm-tiles/tableau_tiles/normal_tableau_final_buffered \
+find "$SG_OSM_TILES_DIR/tableau_tiles/normal_tableau_final_buffered" \
   -name '*.png' | wc -l
 ```
 
 Check zip structure:
 
 ```bash
-unzip -l /Users/<user>/Documents/Codex/sg-osm-tiles/singapore_tiles_sg_tableau_final_buffered.zip | head
+unzip -l "$SG_OSM_TILES_DIR/singapore_tiles_sg_tableau_final_buffered.zip" | head
 ```
 
 Check PNG dimensions:
 
 ```bash
 sips -g pixelWidth -g pixelHeight \
-  /Users/<user>/Documents/Codex/sg-osm-tiles/tableau_tiles/normal_tableau_final_buffered/16/51669/32500.png
+  "$SG_OSM_TILES_DIR/tableau_tiles/normal_tableau_final_buffered/16/51669/32500.png"
 ```
 
 Expected:
@@ -327,7 +335,7 @@ pixelHeight: 256
 Before pushing:
 
 ```bash
-cd /Users/<user>/Documents/Codex/singapore-offline-openstreetmap-tiles
+cd <repo-directory>
 git status --short
 python3 -c 'import json; json.load(open("runtime-config/styles/sg-tableau-world-lowzoom/style.json"))'
 python3 -c 'import json; json.load(open("runtime-config/styles/sg-tableau/style.json"))'
@@ -365,13 +373,13 @@ TileServer shows `Cannot GET /styles/...`:
 
 - Validate the style JSON.
 - Restart `tileserver-gl`.
-- Confirm the style path exists inside `/Users/<user>/Documents/Codex/sg-osm-tiles/styles/`.
+- Confirm the style path exists inside `$SG_OSM_TILES_DIR/styles/`.
 
 Icons or labels are missing:
 
 - Confirm `sprite.json`, `sprite.png`, `sprite@2x.json`, and `sprite@2x.png`
   exist in the style folder.
-- Confirm fonts exist under `/Users/<user>/Documents/Codex/sg-osm-tiles/fonts/`.
+- Confirm fonts exist under `$SG_OSM_TILES_DIR/fonts/`.
 - Confirm style `glyphs` points to `http://localhost:8080/fonts/{fontstack}/{range}.pbf`.
 
 Offline map still shows blue inside land:

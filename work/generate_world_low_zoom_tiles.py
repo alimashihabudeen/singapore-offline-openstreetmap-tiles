@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import os
 import zipfile
 from pathlib import Path
 
@@ -8,12 +9,14 @@ import geopandas as gpd
 from PIL import Image, ImageDraw, ImageFont
 
 
-ROOT = Path("/Users/alimashihabudeen/sg-osm-tiles")
+ROOT = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
 OUT_DIR = ROOT / "tableau-low-zoom-world-tiles" / "world_low_zoom_tiles_z0_z6_xyz"
 ZIP_PATH = ROOT / "tableau-low-zoom-world-tiles" / "world_low_zoom_tiles_z0_z6_xyz.zip"
 SOURCE = Path(
-    "/opt/anaconda3/lib/python3.12/site-packages/pyogrio/tests/fixtures/"
-    "naturalearth_lowres/naturalearth_lowres.shp"
+    os.environ.get(
+        "NATURAL_EARTH_SHP",
+        ROOT / "source_data" / "naturalearth" / "ne_110m_admin_0_countries.shp",
+    )
 )
 
 TILE_SIZE = 256

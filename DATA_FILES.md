@@ -18,7 +18,7 @@ singapore_tiles_sg_tableau_world_z0_z6.mbtiles
 Expected local layout:
 
 ```text
-/Users/<user>/sg-osm-tiles/
+$SG_OSM_TILES_DIR/
   sg_enhanced_z16.mbtiles
   singapore_tiles_sg_tableau_world_z0_z6.mbtiles
   config-hybrid.json
@@ -43,8 +43,8 @@ levels 0-6. This lets Tableau show a world map before zooming into Singapore.
 On the original build machine, the files were located at:
 
 ```text
-/Users/alimashihabudeen/sg-osm-tiles/sg_enhanced_z16.mbtiles
-/Users/alimashihabudeen/sg-osm-tiles/singapore_tiles_sg_tableau_world_z0_z6.mbtiles
+$SG_OSM_TILES_DIR/sg_enhanced_z16.mbtiles
+$SG_OSM_TILES_DIR/singapore_tiles_sg_tableau_world_z0_z6.mbtiles
 ```
 
 Approximate sizes:
@@ -72,7 +72,7 @@ singapore_tiles_sg_tableau_world_z0_z6.mbtiles
 Release page:
 
 ```text
-https://github.com/alimashihabudeen/singapore-offline-openstreetmap-tiles/releases
+https://github.com/<owner>/<repo>/releases
 ```
 
 ## Downloading On Another Machine
@@ -80,6 +80,16 @@ https://github.com/alimashihabudeen/singapore-offline-openstreetmap-tiles/releas
 After the release assets are uploaded, run:
 
 ```bash
+export MAP_DATA_REPO=<owner>/<repo>
+./scripts/download-data.sh
+```
+
+The download script writes to `$HOME/sg-osm-tiles` by default. To use another
+folder or another repository for release assets:
+
+```bash
+export SG_OSM_TILES_DIR=/path/to/sg-osm-tiles
+export MAP_DATA_REPO=<owner>/<repo>
 ./scripts/download-data.sh
 ```
 
@@ -91,13 +101,13 @@ machine's `sg-osm-tiles` working directory.
 Check that both files exist:
 
 ```bash
-ls -lh /Users/<user>/sg-osm-tiles/*.mbtiles
+ls -lh "$SG_OSM_TILES_DIR"/*.mbtiles
 ```
 
 Check TileServer after the data files and runtime config are in place:
 
 ```bash
-cd /Users/<user>/sg-osm-tiles
+cd "$SG_OSM_TILES_DIR"
 
 docker run --rm -it \
   --name tileserver-gl \
@@ -107,4 +117,3 @@ docker run --rm -it \
   maptiler/tileserver-gl \
   --config /data/config-hybrid.json
 ```
-

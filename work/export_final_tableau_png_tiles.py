@@ -11,7 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 
-BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "Documents" / "Codex" / "sg-osm-tiles"))
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "sg-osm-tiles"))
 OUT_DIR = BASE / "tableau_tiles" / "normal_tableau_final_buffered"
 ZIP_PATH = BASE / "singapore_tiles_sg_tableau_final_buffered.zip"
 

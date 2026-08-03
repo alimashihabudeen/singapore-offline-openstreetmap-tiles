@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="alimashihabudeen/singapore-offline-openstreetmap-tiles"
+REPO="${MAP_DATA_REPO:?Set MAP_DATA_REPO to the GitHub repository that hosts the release assets, for example owner/repo}"
 TAG="${TAG:-v1-map-data}"
-DEST="${DEST:-$HOME/sg-osm-tiles}"
+DEST="${SG_OSM_TILES_DIR:-${DEST:-$HOME/sg-osm-tiles}}"
 
 BASE_URL="https://github.com/${REPO}/releases/download/${TAG}"
 
