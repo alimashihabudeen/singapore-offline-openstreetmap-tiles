@@ -157,3 +157,9 @@ pixelHeight: 256
 - Keep source PBF/MBTiles files outside Git unless using Git LFS.
 - The final buffered export was created to fix Tableau Server white/blank map
   areas caused by missing surrounding tiles.
+
+## Developer Runbook
+
+For future setup, styling, export, validation, and GitHub upload steps, use the
+Confluence-ready guide in
+[docs/CONFLUENCE_DEVELOPER_GUIDE.md](docs/CONFLUENCE_DEVELOPER_GUIDE.md).

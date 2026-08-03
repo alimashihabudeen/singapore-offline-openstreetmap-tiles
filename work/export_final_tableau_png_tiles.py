@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import math
+import os
 import shutil
 import time
 import zipfile
@@ -10,7 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 
-BASE = Path("/Users/alimashihabudeen/sg-osm-tiles")
+BASE = Path(os.environ.get("SG_OSM_TILES_DIR", Path.home() / "Documents" / "Codex" / "sg-osm-tiles"))
 OUT_DIR = BASE / "tableau_tiles" / "normal_tableau_final_buffered"
 ZIP_PATH = BASE / "singapore_tiles_sg_tableau_final_buffered.zip"
 
@@ -25,8 +26,8 @@ SINGAPORE_MID_BOUNDS = (103.18, 0.96, 104.68, 1.67)
 SINGAPORE_DETAIL_BOUNDS = (103.45, 1.15, 104.30, 1.62)
 ZOOMS = range(0, 17)
 WORLD_LOW_ZOOMS = range(0, 7)
-WORKERS = 1
-RESUME = True
+WORKERS = int(os.environ.get("TABLEAU_TILE_EXPORT_WORKERS", "4"))
+RESUME = os.environ.get("TABLEAU_TILE_EXPORT_RESUME", "1") != "0"
 
 
 def lonlat_to_tile(lon: float, lat: float, z: int) -> tuple[int, int]:

@@ -2,7 +2,7 @@
   "version": 8,
   "name": "Singapore Tableau Offline",
   "glyphs": "http://localhost:8080/fonts/{fontstack}/{range}.pbf",
-  "sprite": "http://sprite-server/sprite",
+  "sprite": "styles/sg-tableau/sprite",
   "sources": {
     "v3": {
       "type": "vector",
@@ -14,17 +14,99 @@
       "id": "background",
       "type": "background",
       "paint": {
-        "background-color": "#f2efe4"
+        "background-color": "#f4efe4"
       }
     },
     {
-      "id": "water",
+      "id": "water-ocean",
       "type": "fill",
       "source": "v3",
       "source-layer": "water",
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "ocean"
+      ],
       "paint": {
-        "fill-color": "#b2dce8",
-        "fill-opacity": 0.9
+        "fill-color": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          "#a9d3df",
+          14,
+          "#aad3df",
+          16,
+          "#b1d7e2",
+          18,
+          "#bddce5"
+        ],
+        "fill-outline-color": "#90bfce",
+        "fill-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1,
+          14,
+          0.92,
+          16,
+          0.78,
+          18,
+          0.6
+        ]
+      }
+    },
+    {
+      "id": "water-inland",
+      "type": "fill",
+      "source": "v3",
+      "source-layer": "water",
+      "filter": [
+        "!=",
+        [
+          "get",
+          "class"
+        ],
+        "ocean"
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "river",
+          "#94c7d8",
+          "lake",
+          "#a9d3df",
+          "#a9d3df"
+        ],
+        "fill-outline-color": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "river",
+          "#82b6c8",
+          "lake",
+          "#96c4d1",
+          "#96c4d1"
+        ],
+        "fill-opacity": 0.86
       }
     },
     {
@@ -49,8 +131,8 @@
         ]
       ],
       "paint": {
-        "fill-color": "#a9cf98",
-        "fill-opacity": 0.95
+        "fill-color": "#add19e",
+        "fill-opacity": 1
       }
     },
     {
@@ -75,8 +157,8 @@
         ]
       ],
       "paint": {
-        "fill-color": "#c8e6a6",
-        "fill-opacity": 0.95
+        "fill-color": "#d4f5b8",
+        "fill-opacity": 1
       }
     },
     {
@@ -100,8 +182,8 @@
         ]
       ],
       "paint": {
-        "fill-color": "#b8d8c1",
-        "fill-opacity": 0.9
+        "fill-color": "#c8d7ab",
+        "fill-opacity": 0.92
       }
     },
     {
@@ -110,8 +192,33 @@
       "source": "v3",
       "source-layer": "landcover",
       "paint": {
-        "fill-color": "#e9eadf",
-        "fill-opacity": 0.45
+        "fill-color": "#dcefc5",
+        "fill-opacity": 0.96
+      }
+    },
+    {
+      "id": "landuse-landfill",
+      "type": "fill",
+      "source": "v3",
+      "source-layer": "landuse",
+      "filter": [
+        "in",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "literal",
+          [
+            "landfill",
+            "recreation_ground",
+            "grass"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": "#d4f5b8",
+        "fill-opacity": 1
       }
     },
     {
@@ -135,8 +242,26 @@
         ]
       ],
       "paint": {
-        "fill-color": "#e8d8c7",
-        "fill-opacity": 0.95
+        "fill-color": "#ebdbe8",
+        "fill-opacity": 1
+      }
+    },
+    {
+      "id": "landuse-military",
+      "type": "fill",
+      "source": "v3",
+      "source-layer": "landuse",
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "military"
+      ],
+      "paint": {
+        "fill-color": "#f2dddd",
+        "fill-opacity": 0.92
       }
     },
     {
@@ -153,8 +278,8 @@
         "residential"
       ],
       "paint": {
-        "fill-color": "#ece5d6",
-        "fill-opacity": 0.9
+        "fill-color": "#e0dfdf",
+        "fill-opacity": 1
       }
     },
     {
@@ -163,8 +288,8 @@
       "source": "v3",
       "source-layer": "landuse",
       "paint": {
-        "fill-color": "#eee7d8",
-        "fill-opacity": 0.55
+        "fill-color": "#f2efe9",
+        "fill-opacity": 0.9
       }
     },
     {
@@ -173,8 +298,8 @@
       "source": "v3",
       "source-layer": "park",
       "paint": {
-        "fill-color": "#9fd18b",
-        "fill-opacity": 0.95
+        "fill-color": "#d4f5b8",
+        "fill-opacity": 1
       }
     },
     {
@@ -183,8 +308,8 @@
       "source": "v3",
       "source-layer": "aeroway",
       "paint": {
-        "fill-color": "#ded9cf",
-        "fill-opacity": 0.75
+        "fill-color": "#e4ded2",
+        "fill-opacity": 1
       }
     },
     {
@@ -194,8 +319,8 @@
       "source-layer": "building",
       "minzoom": 13,
       "paint": {
-        "fill-color": "#d9c39f",
-        "fill-opacity": 0.9
+        "fill-color": "#d6c3a4",
+        "fill-opacity": 1
       }
     },
     {
@@ -204,7 +329,7 @@
       "source": "v3",
       "source-layer": "boundary",
       "paint": {
-        "line-color": "#4f5b57",
+        "line-color": "#9c7fb0",
         "line-width": [
           "interpolate",
           [
@@ -214,15 +339,19 @@
             "zoom"
           ],
           8,
-          0.8,
+          0.45,
           10,
-          1.0,
+          0.65,
           14,
-          1.25,
+          0.85,
           16,
-          1.5
+          1.05
         ],
-        "line-opacity": 0.84
+        "line-opacity": 0.62,
+        "line-dasharray": [
+          5,
+          3
+        ]
       }
     },
     {
@@ -231,7 +360,7 @@
       "source": "v3",
       "source-layer": "waterway",
       "paint": {
-        "line-color": "#78bfd3",
+        "line-color": "#87b7c3",
         "line-width": [
           "interpolate",
           [
@@ -241,13 +370,13 @@
             "zoom"
           ],
           10,
-          0.45,
+          0.35,
           14,
-          1.05,
+          0.8,
           16,
-          1.7
+          1.25
         ],
-        "line-opacity": 0.72
+        "line-opacity": 0.48
       }
     },
     {
@@ -315,7 +444,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#ffffff",
+        "line-color": "#f4f4f4",
         "line-width": [
           "interpolate",
           [
@@ -440,7 +569,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#ffffff",
+        "line-color": "#e6e6e2",
         "line-width": [
           "interpolate",
           [
@@ -518,7 +647,7 @@
           16,
           4.6
         ],
-        "line-opacity": 0.9
+        "line-opacity": 0.82
       },
       "minzoom": 10
     },
@@ -563,7 +692,7 @@
         ]
       ],
       "paint": {
-        "line-color": "#8fa7b3",
+        "line-color": "#7f878b",
         "line-width": [
           "interpolate",
           [
@@ -573,13 +702,13 @@
             "zoom"
           ],
           10,
-          0.75,
+          0.9,
           13,
-          1.35,
+          1.6,
           16,
-          2.45
+          2.8
         ],
-        "line-opacity": 0.88
+        "line-opacity": 0.9
       },
       "minzoom": 10
     },
@@ -685,7 +814,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -746,7 +875,7 @@
           "ref"
         ],
         "text-font": [
-          "Klokantech Noto Sans Bold"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -790,7 +919,7 @@
           ]
         ],
         "text-font": [
-          "Klokantech Noto Sans Bold"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -866,7 +995,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -933,7 +1062,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -969,7 +1098,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -1497,7 +1626,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -1562,7 +1691,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -1619,7 +1748,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -1652,7 +1781,7 @@
       "type": "symbol",
       "source": "v3",
       "source-layer": "housenumber",
-      "minzoom": 15,
+      "minzoom": 18,
       "filter": [
         "has",
         "housenumber"
@@ -1663,7 +1792,7 @@
           "housenumber"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -1673,31 +1802,20 @@
           [
             "zoom"
           ],
-          15,
-          8,
-          16,
-          10.5
+          18,
+          9,
+          20,
+          11
         ],
         "text-allow-overlap": false,
-        "text-ignore-placement": false
+        "text-ignore-placement": false,
+        "text-padding": 2
       },
       "paint": {
-        "text-color": "#6a604f",
-        "text-halo-color": "#fff8ea",
-        "text-halo-width": 1.1,
-        "text-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          0.72,
-          16,
-          0.95
-        ]
+        "text-color": "#4f4434",
+        "text-halo-color": "#fffdf5",
+        "text-halo-width": 1.35,
+        "text-opacity": 1
       }
     },
     {
@@ -1705,7 +1823,7 @@
       "type": "symbol",
       "source": "v3",
       "source-layer": "building",
-      "minzoom": 16,
+      "minzoom": 18,
       "filter": [
         "has",
         "housenumber"
@@ -1716,7 +1834,7 @@
           "housenumber"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -1726,31 +1844,20 @@
           [
             "zoom"
           ],
-          15,
-          8,
-          16,
-          10.5
+          18,
+          9,
+          20,
+          11
         ],
         "text-allow-overlap": false,
-        "text-ignore-placement": false
+        "text-ignore-placement": false,
+        "text-padding": 2
       },
       "paint": {
-        "text-color": "#6a604f",
-        "text-halo-color": "#fff8ea",
-        "text-halo-width": 1.1,
-        "text-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          15,
-          0.72,
-          16,
-          0.95
-        ]
+        "text-color": "#4f4434",
+        "text-halo-color": "#fffdf5",
+        "text-halo-width": 1.35,
+        "text-opacity": 1
       }
     },
     {
@@ -1769,7 +1876,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": 10,
         "text-allow-overlap": false,
@@ -1793,7 +1900,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Regular"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
@@ -2047,7 +2154,7 @@
           "name:latin"
         ],
         "text-font": [
-          "Klokantech Noto Sans Italic"
+          "Noto Sans Regular"
         ],
         "text-size": [
           "interpolate",
